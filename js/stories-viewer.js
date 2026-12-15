@@ -44,4 +44,31 @@ function next() {
 }
 
 function previous() {
-  if
+  if (current > 0) {
+    current--;
+    show();
+  }
+}
+
+// Open a story when its circle is clicked
+document.querySelectorAll("[data-story]").forEach((button) => {
+  button.addEventListener("click", () => openStory(button.dataset.story));
+});
+
+// Tap right = next, tap left = previous, x = close
+document.getElementById("story-next").addEventListener("click", next);
+document.getElementById("story-prev").addEventListener("click", previous);
+document.getElementById("story-close").addEventListener("click", closeStory);
+
+// Click on the dark background closes the story
+viewer.addEventListener("click", (event) => {
+  if (event.target === viewer) closeStory();
+});
+
+// Keyboard: arrows move, Esc closes
+document.addEventListener("keydown", (event) => {
+  if (viewer.hidden) return;
+  if (event.key === "ArrowRight") next();
+  if (event.key === "ArrowLeft") previous();
+  if (event.key === "Escape") closeStory();
+});
