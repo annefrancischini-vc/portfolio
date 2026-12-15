@@ -23,8 +23,22 @@
   </section>
 
   <section class="highlights">
-    <div class="circle"><span>About me</span></div>
+    <button class="circle" type="button" data-story="about"><span>About me</span></button>
   </section>
 </main>
+
+<!-- Story viewer: hidden until a highlight is clicked -->
+<div class="story" id="story" hidden>
+  <div class="story-box">
+    <div class="story-bars" id="story-bars"></div>
+    <button class="story-close" id="story-close" type="button" aria-label="Close">&times;</button>
+    <div class="story-frame" id="story-frame"></div>
+    <button class="story-prev" id="story-prev" type="button" aria-label="Previous"></button>
+    <button class="story-next" id="story-next" type="button" aria-label="Next"></button>
+  </div>
+</div>
+
+<script src="js/stories-content.js"></script>
+<script src="js/stories-viewer.js"></script>
 </body>
 </html>
